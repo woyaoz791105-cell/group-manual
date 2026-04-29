@@ -1,0 +1,1996 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>组员说明书 / Preview</title>
+    <style>
+:root {
+  --paper: #f3efe8;
+  --shell: #e6dfd3;
+  --mist: #d7d1c6;
+  --ink: #2d312f;
+  --olive: #70756a;
+  --brick: #94756a;
+  --sand: #b7a48e;
+  --sage: #98a48d;
+  --slate: #7b8784;
+  --plum: #8d7d86;
+  --amber: #b79a6b;
+  --white: rgba(255, 255, 255, 0.82);
+  --shadow: 0 18px 40px rgba(45, 49, 47, 0.08);
+  --line: rgba(123, 135, 132, 0.18);
+  --warn: #efe1d6;
+  --warn-border: #d2b49d;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  color: var(--ink);
+  font-family: "Segoe UI Variable Text", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  background-color: var(--paper);
+  background-image:
+    linear-gradient(to right, rgba(123, 135, 132, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(123, 135, 132, 0.08) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+button {
+  font: inherit;
+}
+
+.page {
+  width: min(1180px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: 24px 0 40px;
+}
+
+.header,
+.panel,
+.question-card,
+.side-card,
+.type-card,
+.metric-card,
+.detail-card,
+.review-card {
+  border: 1px solid var(--line);
+  border-radius: 28px;
+  box-shadow: var(--shadow);
+}
+
+.header {
+  background: rgba(255, 255, 255, 0.8);
+  display: flex;
+  gap: 20px;
+  justify-content: space-between;
+  padding: 24px 28px;
+  backdrop-filter: blur(8px);
+}
+
+.header h1,
+.type-name,
+.value-xl {
+  font-family: "Iowan Old Style", "Palatino Linotype", "Noto Serif SC", "Songti SC", serif;
+}
+
+.eyebrow {
+  font-family: "IBM Plex Mono", "Cascadia Code", "JetBrains Mono", monospace;
+  font-size: 11px;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--slate);
+}
+
+.header h1 {
+  margin: 12px 0 8px;
+  font-size: clamp(2.4rem, 4vw, 4rem);
+  line-height: 1.08;
+}
+
+.subtitle,
+.muted,
+.body {
+  color: var(--olive);
+  line-height: 1.8;
+}
+
+.badge-box {
+  min-width: 260px;
+  align-self: end;
+  padding: 14px 16px;
+  border-radius: 20px;
+  background: var(--paper);
+  border: 1px solid rgba(123, 135, 132, 0.15);
+}
+
+.layout,
+.result-layout,
+.detail-grid,
+.spec-grid,
+.review-grid,
+.question-layout {
+  display: grid;
+  gap: 24px;
+}
+
+.layout {
+  grid-template-columns: minmax(0, 1.35fr) minmax(280px, 0.85fr);
+  margin-top: 24px;
+}
+
+.question-layout {
+  grid-template-columns: minmax(0, 1fr) 320px;
+  margin-top: 24px;
+}
+
+.result-layout {
+  margin-top: 24px;
+}
+
+.panel,
+.question-card,
+.side-card,
+.metric-card,
+.review-card {
+  background: rgba(255, 255, 255, 0.85);
+  padding: 28px;
+}
+
+.side-card,
+.metric-card {
+  background: #ebe4d9;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(123, 135, 132, 0.18);
+  font-family: "IBM Plex Mono", "Cascadia Code", "JetBrains Mono", monospace;
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--slate);
+  background: rgba(255, 255, 255, 0.7);
+}
+
+.pill + .pill {
+  margin-left: 10px;
+}
+
+.intro-copy {
+  max-width: 760px;
+  margin-top: 28px;
+  font-size: 1.12rem;
+  line-height: 1.9;
+}
+
+.spec-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-top: 32px;
+}
+
+.spec-card {
+  border-radius: 24px;
+  border: 1px solid var(--line);
+  background: rgba(243, 239, 232, 0.78);
+  padding: 20px;
+}
+
+.value-xl {
+  margin-top: 12px;
+  font-size: 2.1rem;
+}
+
+.primary-button,
+.secondary-button {
+  border-radius: 999px;
+  padding: 12px 22px;
+  border: 1px solid transparent;
+  cursor: pointer;
+}
+
+.primary-button {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.secondary-button {
+  background: transparent;
+  color: var(--olive);
+  border-color: rgba(123, 135, 132, 0.25);
+}
+
+.primary-button:hover {
+  background: var(--olive);
+}
+
+.secondary-button:hover {
+  color: var(--ink);
+  border-color: rgba(123, 135, 132, 0.45);
+}
+
+.status-box {
+  margin-top: 28px;
+  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.62);
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  padding: 18px;
+}
+
+.progress-track {
+  width: 100%;
+  height: 10px;
+  margin-top: 12px;
+  border-radius: 999px;
+  background: var(--shell);
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--ink);
+  transition: width 0.25s ease;
+}
+
+.question-top,
+.result-top {
+  display: flex;
+  gap: 18px;
+  justify-content: space-between;
+  border-bottom: 1px solid rgba(123, 135, 132, 0.12);
+  padding-bottom: 24px;
+}
+
+.question-title {
+  margin: 14px 0 0;
+  font-family: "Iowan Old Style", "Palatino Linotype", "Noto Serif SC", "Songti SC", serif;
+  font-size: clamp(2rem, 3vw, 2.6rem);
+}
+
+.question-prompt {
+  margin-top: 28px;
+  font-size: 1.14rem;
+  line-height: 1.9;
+}
+
+.option-list {
+  display: grid;
+  gap: 14px;
+  margin-top: 28px;
+}
+
+.option-button {
+  width: 100%;
+  border-radius: 24px;
+  border: 1px solid rgba(123, 135, 132, 0.16);
+  background: rgba(243, 239, 232, 0.72);
+  padding: 20px;
+  text-align: left;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.option-button:hover {
+  background: rgba(255, 255, 255, 0.96);
+  border-color: rgba(123, 135, 132, 0.35);
+}
+
+.option-button.selected {
+  background: rgba(230, 223, 211, 0.88);
+  border-color: var(--ink);
+}
+
+.option-row {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+}
+
+.option-key {
+  width: 38px;
+  height: 38px;
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  background: white;
+  border: 1px solid rgba(123, 135, 132, 0.2);
+  color: var(--slate);
+  font-family: "IBM Plex Mono", "Cascadia Code", "JetBrains Mono", monospace;
+}
+
+.option-copy {
+  line-height: 1.8;
+}
+
+.question-footer,
+.action-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-top: 28px;
+}
+
+.index-grid {
+  margin-top: 18px;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.index-cell {
+  aspect-ratio: 1;
+  border-radius: 18px;
+  display: grid;
+  place-items: center;
+  font-size: 12px;
+  font-family: "IBM Plex Mono", "Cascadia Code", "JetBrains Mono", monospace;
+  border: 1px solid rgba(123, 135, 132, 0.16);
+  background: rgba(243, 239, 232, 0.7);
+  color: var(--slate);
+}
+
+.index-cell.answered {
+  background: white;
+  color: var(--ink);
+}
+
+.index-cell.active {
+  background: var(--ink);
+  color: var(--paper);
+  border-color: var(--ink);
+}
+
+.type-grid {
+  margin-top: 28px;
+  display: grid;
+  gap: 20px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.type-card {
+  padding: 24px;
+}
+
+.type-name {
+  margin: 14px 0 0;
+  font-size: 2rem;
+}
+
+.metric-wrap {
+  margin-top: 28px;
+  display: grid;
+  gap: 24px;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+}
+
+.metric-card {
+  padding: 24px;
+}
+
+.metric-row {
+  margin-top: 16px;
+}
+
+.metric-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: center;
+}
+
+.metric-bar {
+  margin-top: 8px;
+  height: 10px;
+  border-radius: 999px;
+  background: white;
+  overflow: hidden;
+}
+
+.metric-fill {
+  height: 100%;
+  border-radius: 999px;
+}
+
+.ranking-item {
+  margin-top: 14px;
+  padding: 16px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.72);
+}
+
+.ranking-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 999px;
+  display: inline-block;
+  margin-right: 10px;
+}
+
+.priority-box {
+  margin-top: 24px;
+  background: var(--warn);
+  border: 1px solid var(--warn-border);
+  border-radius: 24px;
+  padding: 18px 20px;
+}
+
+.detail-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-top: 28px;
+}
+
+.detail-card {
+  background: rgba(255, 255, 255, 0.7);
+  padding: 20px;
+}
+
+.detail-card.warn {
+  background: var(--warn);
+  border-color: var(--warn-border);
+}
+
+.review-card {
+  margin-top: 28px;
+  background: rgba(243, 239, 232, 0.78);
+}
+
+.review-grid {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  margin-top: 18px;
+}
+
+.review-item {
+  border-radius: 20px;
+  border: 1px solid rgba(123, 135, 132, 0.16);
+  background: rgba(255, 255, 255, 0.76);
+  padding: 14px;
+  cursor: pointer;
+  text-align: left;
+}
+
+.review-item:hover {
+  background: white;
+  border-color: rgba(123, 135, 132, 0.35);
+}
+
+.inline-space {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 980px) {
+  .layout,
+  .question-layout,
+  .metric-wrap,
+  .type-grid,
+  .detail-grid,
+  .spec-grid,
+  .review-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .header,
+  .question-top,
+  .result-top,
+  .question-footer,
+  .action-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .page {
+    width: min(100% - 24px, 1180px);
+  }
+}
+
+</style>
+  </head>
+  <body>
+    <div id="app"></div>
+    <script>
+window.__PREVIEW_DATA__ = {
+  "DIMENSIONS": [
+    {
+      "key": "I",
+      "label": "Idea 发散力",
+      "short": "Idea",
+      "color": "#9a8c7c"
+    },
+    {
+      "key": "S",
+      "label": "Structure 结构力",
+      "short": "Structure",
+      "color": "#7b8784"
+    },
+    {
+      "key": "E",
+      "label": "Execution 执行力",
+      "short": "Execution",
+      "color": "#8d9c86"
+    },
+    {
+      "key": "C",
+      "label": "Connection 连接力",
+      "short": "Connection",
+      "color": "#b79a8e"
+    },
+    {
+      "key": "R",
+      "label": "Risk Evaluation 评估力",
+      "short": "Risk",
+      "color": "#8a8074"
+    },
+    {
+      "key": "A",
+      "label": "Adaptability 适应力",
+      "short": "Adaptability",
+      "color": "#9a9b83"
+    },
+    {
+      "key": "X",
+      "label": "Expression 表达显性度",
+      "short": "Expression",
+      "color": "#a9837c"
+    },
+    {
+      "key": "T",
+      "label": "Time Activation 时间启动模式",
+      "short": "Timing",
+      "color": "#b29272"
+    }
+  ],
+  "INTRO_COPY": {
+    "title": "组员说明书",
+    "subtitle": "一种面向学生小组作业的协作人格分类系统",
+    "description": "本测试将通过 20 个小组作业场景，分析你在小组中的协作倾向。结果仅作为协作观察与设计实验参考，不代表完整人格判断。",
+    "notice": "本结果并不代表你的完整人格，而是系统根据问卷答案生成的协作倾向标签。它可以帮助你理解自己在小组中的可能位置，也可能在无形中限制你对自身角色的想象。"
+  },
+  "QUESTIONS": [
+    {
+      "id": "Q01",
+      "scene": "Q1 / 初次讨论",
+      "prompt": "老师刚布置一个小组作业，大家第一次坐下来讨论，你通常会先做什么？",
+      "options": [
+        {
+          "key": "A",
+          "text": "先抛几个可能的主题，让大家有东西可以聊。",
+          "scores": {
+            "I": 2,
+            "X": 1
+          }
+        },
+        {
+          "key": "B",
+          "text": "先确认作业要求、评分标准和提交形式。",
+          "scores": {
+            "S": 2,
+            "R": 1
+          }
+        },
+        {
+          "key": "C",
+          "text": "先问“我们几个人分别能负责什么”。",
+          "scores": {
+            "C": 1,
+            "E": 1
+          }
+        },
+        {
+          "key": "D",
+          "text": "先听大家说，等方向稍微明确再参与。",
+          "scores": {
+            "A": 1,
+            "X": -1
+          }
+        }
+      ]
+    },
+    {
+      "id": "Q02",
+      "scene": "Q2 / 讨论沉默",
+      "prompt": "小组第一次讨论时，大家都很沉默，你会怎么做？",
+      "options": [
+        {
+          "key": "A",
+          "text": "主动开一个话题，比如“要不我们先从几个方向选？”。",
+          "scores": {
+            "X": 2,
+            "I": 1
+          }
+        },
+        {
+          "key": "B",
+          "text": "提议先列一个简单流程：调研、概念、制作、汇报。",
+          "scores": {
+            "S": 2,
+            "C": 1
+          }
+        },
+        {
+          "key": "C",
+          "text": "直接把任务拆出来，问谁能负责哪一块。",
+          "scores": {
+            "E": 2,
+            "C": 1
+          }
+        },
+        {
+          "key": "D",
+          "text": "不会急着说，先观察别人愿不愿意开口。",
+          "scores": {
+            "X": -1,
+            "A": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "Q03",
+      "scene": "Q3 / 高难点子",
+      "prompt": "小组里有人提出一个很有趣但明显很难完成的想法，你会？",
+      "options": [
+        {
+          "key": "A",
+          "text": "觉得很有意思，继续帮它发散出更多可能性。",
+          "scores": {
+            "I": 2
+          }
+        },
+        {
+          "key": "B",
+          "text": "问它的实现路径、时间成本和最终呈现方式。",
+          "scores": {
+            "R": 2,
+            "S": 1
+          }
+        },
+        {
+          "key": "C",
+          "text": "直接提醒大家“这个可能做不完”。",
+          "scores": {
+            "R": 2,
+            "X": 1
+          }
+        },
+        {
+          "key": "D",
+          "text": "先认可想法，再尝试找一个降低难度的版本。",
+          "scores": {
+            "C": 1,
+            "A": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "Q04",
+      "scene": "Q4 / 会后整理",
+      "prompt": "第一次讨论结束后，没有人主动整理会议内容，你通常会？",
+      "options": [
+        {
+          "key": "A",
+          "text": "再补几个刚刚没说完的新想法。",
+          "scores": {
+            "I": 1,
+            "X": 1
+          }
+        },
+        {
+          "key": "B",
+          "text": "把讨论内容整理成文档或框架发到群里。",
+          "scores": {
+            "S": 2,
+            "E": 1
+          }
+        },
+        {
+          "key": "C",
+          "text": "直接列出下一步任务和截止时间。",
+          "scores": {
+            "E": 2,
+            "S": 1
+          }
+        },
+        {
+          "key": "D",
+          "text": "看看有没有人整理，如果没有就默默补上。",
+          "scores": {
+            "A": 1,
+            "E": 1,
+            "X": -1
+          }
+        }
+      ]
+    },
+    {
+      "id": "Q05",
+      "scene": "Q5 / 分工偏好",
+      "prompt": "分工时，大家都想做“有意思”的部分，没人愿意做资料整理，你会？",
+      "options": [
+        {
+          "key": "A",
+          "text": "试图把资料整理也变得有趣，比如换一种调研方式。",
+          "scores": {
+            "I": 1,
+            "A": 1
+          }
+        },
+        {
+          "key": "B",
+          "text": "建议按项目流程合理分配，不能只挑喜欢的。",
+          "scores": {
+            "S": 2,
+            "R": 1
+          }
+        },
+        {
+          "key": "C",
+          "text": "如果没人做，我可以先接下来，保证进度不堵住。",
+          "scores": {
+            "E": 2,
+            "A": 1
+          }
+        },
+        {
+          "key": "D",
+          "text": "协调大家轮流承担，不让某个人一直做杂活。",
+          "scores": {
+            "C": 2,
+            "R": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "Q06",
+      "scene": "Q6 / 群聊回应",
+      "prompt": "小组群聊里，有人发了自己的部分，但没人回应，你会？",
+      "options": [
+        {
+          "key": "A",
+          "text": "顺着他的内容提出新的延展方向。",
+          "scores": {
+            "I": 1,
+            "X": 1
+          }
+        },
+        {
+          "key": "B",
+          "text": "帮他指出这部分可以放进整体结构的哪里。",
+          "scores": {
+            "S": 2,
+            "C": 1
+          }
+        },
+        {
+          "key": "C",
+          "text": "给出明确反馈，比如“这个可以，下一步改这里”。",
+          "scores": {
+            "E": 1,
+            "R": 1,
+            "X": 1
+          }
+        },
+        {
+          "key": "D",
+          "text": "先回一句肯定的话，避免对方觉得被冷落。",
+          "scores": {
+            "C": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "Q07",
+      "scene": "Q7 / 方向发散",
+      "prompt": "作业进行到一半，发现方向太散，内容越来越多，你会？",
+      "options": [
+        {
+          "key": "A",
+          "text": "觉得可以继续探索，说不定能长出更好的方向。",
+          "scores": {
+            "I": 2,
+            "A": 1
+          }
+        },
+        {
+          "key": "B",
+          "text": "把已有内容重新分类，提炼出一条主线。",
+          "scores": {
+            "S": 3
+          }
+        },
+        {
+          "key": "C",
+          "text": "先砍掉不必要的部分，保证能按时完成。",
+          "scores": {
+            "E": 2,
+            "R": 1
+          }
+        },
+        {
+          "key": "D",
+          "text": "组织大家重新开会，把每个人的想法对齐。",
+          "scores": {
+            "C": 2,
+            "S": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "Q08",
+      "scene": "Q8 / 中期反馈",
+      "prompt": "老师中期反馈说“你们的问题意识不够清楚”，你通常会？",
+      "options": [
+        {
+          "key": "A",
+          "text": "重新想一个更有冲击力的概念切入点。",
+          "scores": {
+            "I": 2
+          }
+        },
+        {
+          "key": "B",
+          "text": "回到题目和调研资料，重新梳理问题链条。",
+          "scores": {
+            "S": 2,
+            "R": 1
+          }
+        },
+        {
+          "key": "C",
+          "text": "立刻调整任务安排，保证下一次能拿出新版本。",
+          "scores": {
+            "E": 2
+          }
+        },
+        {
+          "key": "D",
+          "text": "先和组员确认大家对反馈的理解是不是一致。",
+          "scores": {
+            "C": 2,
+            "S": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "Q09",
+      "scene": "Q9 / 队友拖延",
+      "prompt": "你的组员连续两次没有按时交他的部分，你会？",
+      "options": [
+        {
+          "key": "A",
+          "text": "想办法调整方案，减少对他那部分的依赖。",
+          "scores": {
+            "A": 2,
+            "R": 1
+          }
+        },
+        {
+          "key": "B",
+          "text": "重新分配任务，避免进度继续受影响。",
+          "scores": {
+            "S": 1,
+            "E": 2
+          }
+        },
+        {
+          "key": "C",
+          "text": "直接在群里提醒他时间节点。",
+          "scores": {
+            "E": 1,
+            "X": 1
+          }
+        },
+        {
+          "key": "D",
+          "text": "私下问问他是不是遇到困难，再决定怎么处理。",
+          "scores": {
+            "C": 2,
+            "A": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "Q10",
+      "scene": "Q10 / PPT 逻辑",
+      "prompt": "做PPT时，大家内容都有了，但逻辑很乱，你更可能做什么？",
+      "options": [
+        {
+          "key": "A",
+          "text": "想一个更有吸引力的叙事方式或标题。",
+          "scores": {
+            "I": 2,
+            "S": 1
+          }
+        },
+        {
+          "key": "B",
+          "text": "重新整理目录和页面顺序。",
+          "scores": {
+            "S": 3
+          }
+        },
+        {
+          "key": "C",
+          "text": "直接开始改版，把能做的页面先做出来。",
+          "scores": {
+            "E": 2
+          }
+        },
+        {
+          "key": "D",
+          "text": "整合大家的说法，让每个人的部分能接上。",
+          "scores": {
+            "C": 2,
+            "S": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "Q11",
+      "scene": "Q11 / DDL 前夕",
+      "prompt": "小组作业快到DDL，但还差很多内容，你的状态更接近？",
+      "options": [
+        {
+          "key": "A",
+          "text": "突然冒出一些救场想法，想换个更快的表达方式。",
+          "scores": {
+            "I": 1,
+            "A": 1,
+            "T": 1
+          }
+        },
+        {
+          "key": "B",
+          "text": "马上列出优先级，先保住最重要的部分。",
+          "scores": {
+            "S": 2,
+            "R": 1
+          }
+        },
+        {
+          "key": "C",
+          "text": "进入高强度执行状态，先把东西做出来。",
+          "scores": {
+            "E": 2,
+            "T": 2
+          }
+        },
+        {
+          "key": "D",
+          "text": "组织大家同步进度，重新分配剩下任务。",
+          "scores": {
+            "C": 2,
+            "E": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "Q12",
+      "scene": "Q12 / 汇报前夜",
+      "prompt": "汇报前一天，大家都很焦虑，你会？",
+      "options": [
+        {
+          "key": "A",
+          "text": "试着想一个更有记忆点的开场或表达方式。",
+          "scores": {
+            "I": 2,
+            "X": 1
+          }
+        },
+        {
+          "key": "B",
+          "text": "检查汇报逻辑有没有漏洞。",
+          "scores": {
+            "R": 2,
+            "S": 1
+          }
+        },
+        {
+          "key": "C",
+          "text": "盯进度，确保PPT、模型、文稿都完成。",
+          "scores": {
+            "E": 2,
+            "S": 1
+          }
+        },
+        {
+          "key": "D",
+          "text": "稳住大家情绪，避免互相甩锅。",
+          "scores": {
+            "C": 2,
+            "A": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "Q13",
+      "scene": "Q13 / 汇报分工",
+      "prompt": "汇报分工时，你更愿意承担哪一类？",
+      "options": [
+        {
+          "key": "A",
+          "text": "讲概念、讲亮点、讲创意来源。",
+          "scores": {
+            "I": 2,
+            "X": 1
+          }
+        },
+        {
+          "key": "B",
+          "text": "讲研究过程、逻辑结构、方案推导。",
+          "scores": {
+            "S": 2,
+            "R": 1
+          }
+        },
+        {
+          "key": "C",
+          "text": "讲制作过程、执行细节、最终成果。",
+          "scores": {
+            "E": 2
+          }
+        },
+        {
+          "key": "D",
+          "text": "串联大家的部分，负责开场、过渡或总结。",
+          "scores": {
+            "C": 2,
+            "X": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "Q14",
+      "scene": "Q14 / 现场质疑",
+      "prompt": "如果老师当场质疑你们方案不现实，你会？",
+      "options": [
+        {
+          "key": "A",
+          "text": "尝试从概念价值上解释为什么仍然值得做。",
+          "scores": {
+            "I": 1,
+            "X": 1
+          }
+        },
+        {
+          "key": "B",
+          "text": "快速指出方案中哪些部分可行，哪些需要调整。",
+          "scores": {
+            "R": 2,
+            "S": 1
+          }
+        },
+        {
+          "key": "C",
+          "text": "说明目前已经完成的部分和后续推进计划。",
+          "scores": {
+            "E": 1,
+            "S": 1
+          }
+        },
+        {
+          "key": "D",
+          "text": "帮团队缓和局面，补充解释大家的思路。",
+          "scores": {
+            "C": 2,
+            "X": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "Q15",
+      "scene": "Q15 / 小组复盘",
+      "prompt": "小组复盘时，别人说“这次主要是执行太慢”，你会？",
+      "options": [
+        {
+          "key": "A",
+          "text": "觉得可能是方向本身不够聚焦，导致后面难推进。",
+          "scores": {
+            "I": 1,
+            "R": 1
+          }
+        },
+        {
+          "key": "B",
+          "text": "分析是哪个阶段没有结构化安排好。",
+          "scores": {
+            "S": 2,
+            "R": 1
+          }
+        },
+        {
+          "key": "C",
+          "text": "认为下次应该更早开始做，不要一直讨论。",
+          "scores": {
+            "E": 2
+          }
+        },
+        {
+          "key": "D",
+          "text": "觉得沟通也有问题，有些任务其实没人确认清楚。",
+          "scores": {
+            "C": 2,
+            "S": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "Q16",
+      "scene": "Q16 / 常见误解",
+      "prompt": "你最容易在小组里被误解成什么？",
+      "options": [
+        {
+          "key": "A",
+          "text": "“只会想点子，不想落地”。",
+          "scores": {
+            "I": 1,
+            "E": 1
+          }
+        },
+        {
+          "key": "B",
+          "text": "“太爱做框架，好像在管别人”。",
+          "scores": {
+            "S": 1,
+            "R": 1
+          }
+        },
+        {
+          "key": "C",
+          "text": "“不怎么说话，所以好像没做事”。",
+          "scores": {
+            "E": 2,
+            "X": -2
+          }
+        },
+        {
+          "key": "D",
+          "text": "“总是在调和气氛，好像没具体产出”。",
+          "scores": {
+            "C": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "Q17",
+      "scene": "Q17 / 无法忍受",
+      "prompt": "你最不能忍受哪种小组状态？",
+      "options": [
+        {
+          "key": "A",
+          "text": "每个人都只想做安全方案，没有任何新意。",
+          "scores": {
+            "I": 2
+          }
+        },
+        {
+          "key": "B",
+          "text": "所有人都在发散，但没有主线。",
+          "scores": {
+            "S": 2
+          }
+        },
+        {
+          "key": "C",
+          "text": "讨论很多次，却没有任何实际产出。",
+          "scores": {
+            "E": 2
+          }
+        },
+        {
+          "key": "D",
+          "text": "群里没人回应，气氛越来越僵。",
+          "scores": {
+            "C": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "Q18",
+      "scene": "Q18 / 临时换岗",
+      "prompt": "如果你临时被安排做一个不熟悉的任务，你会？",
+      "options": [
+        {
+          "key": "A",
+          "text": "先找一些参考，试着用自己的方式做出变化。",
+          "scores": {
+            "I": 1,
+            "A": 1
+          }
+        },
+        {
+          "key": "B",
+          "text": "先弄清楚这个任务在整体项目里的位置。",
+          "scores": {
+            "S": 2
+          }
+        },
+        {
+          "key": "C",
+          "text": "先做一个基础版本，边做边学。",
+          "scores": {
+            "E": 2,
+            "A": 1
+          }
+        },
+        {
+          "key": "D",
+          "text": "找懂这部分的人沟通一下，再开始做。",
+          "scores": {
+            "C": 1,
+            "A": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "Q19",
+      "scene": "Q19 / 队友情绪",
+      "prompt": "小组里有人情绪崩了，说“不想做了”，你通常会？",
+      "options": [
+        {
+          "key": "A",
+          "text": "想办法给项目换一个更轻松或更有趣的方向。",
+          "scores": {
+            "I": 1,
+            "A": 1
+          }
+        },
+        {
+          "key": "B",
+          "text": "重新拆任务，减少他的压力。",
+          "scores": {
+            "S": 1,
+            "A": 1
+          }
+        },
+        {
+          "key": "C",
+          "text": "接过他的一部分任务，先保证项目继续走。",
+          "scores": {
+            "E": 2,
+            "A": 1
+          }
+        },
+        {
+          "key": "D",
+          "text": "先安抚他，再协调大家重新分配。",
+          "scores": {
+            "C": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "Q20",
+      "scene": "Q20 / 成功定义",
+      "prompt": "对你来说，一个小组最后“成功”更像是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "做出了有意思、有记忆点的东西。",
+          "scores": {
+            "I": 2
+          }
+        },
+        {
+          "key": "B",
+          "text": "整个过程逻辑清楚，成果讲得通。",
+          "scores": {
+            "S": 2
+          }
+        },
+        {
+          "key": "C",
+          "text": "按时完成，而且质量过得去。",
+          "scores": {
+            "E": 2
+          }
+        },
+        {
+          "key": "D",
+          "text": "合作过程不太痛苦，大家还能好好说话。",
+          "scores": {
+            "C": 2
+          }
+        }
+      ]
+    }
+  ],
+  "TYPE_DEFINITIONS": [
+    {
+      "code": "G01",
+      "name": "点子喷泉型",
+      "color": "#a48e7d",
+      "formula": "I*0.60 + X*0.20 + A*0.10 - E*0.10",
+      "weights": {
+        "I": 0.6,
+        "X": 0.2,
+        "A": 0.1,
+        "E": -0.1
+      },
+      "description": "你倾向于先把可能性打开。你在小组里像一台持续冒泡的提案机，擅长让原本普通的任务出现额外的入口与亮点。",
+      "suggestion": "适合在前期概念生成、案例扩写和叙事升级阶段被优先激活，但需要搭配能帮你收束方向的人。",
+      "strengths": "能为停滞讨论注入新选项，帮助小组避免过早锁死在单一路径上。",
+      "risks": "如果缺少结构与执行配合，点子可能持续增殖，反而稀释完成度。",
+      "pairing": "推荐与 G02 框架搭子型 或 G03 进度发动机型 协作。"
+    },
+    {
+      "code": "G02",
+      "name": "框架搭子型",
+      "color": "#7f8987",
+      "formula": "S*0.55 + R*0.25 + E*0.10 + C*0.10",
+      "weights": {
+        "S": 0.55,
+        "R": 0.25,
+        "E": 0.1,
+        "C": 0.1
+      },
+      "description": "你擅长把模糊任务翻译成可执行框架。比起热闹地发散，你更关心顺序、边界、节点和依赖关系。",
+      "suggestion": "在项目初始阶段建立模板、目录、分工与节奏，会显著提升团队的协作稳定度。",
+      "strengths": "能降低混乱感，让大家清楚现在做到哪、接下来该做什么。",
+      "risks": "当结构被看得过重时，可能压缩探索空间，让团队错过意外亮点。",
+      "pairing": "推荐与 G01 点子喷泉型 或 G04 群聊润滑剂型 协作。"
+    },
+    {
+      "code": "G03",
+      "name": "进度发动机型",
+      "color": "#8d9c86",
+      "formula": "E*0.60 + S*0.25 + X*0.10 - T*0.10",
+      "weights": {
+        "E": 0.6,
+        "S": 0.25,
+        "X": 0.1,
+        "T": -0.1
+      },
+      "description": "你不是最爱讨论的人，但很会让事情真正发生。你对“先做出来一点”有天然偏好，是任务从文字变成成果的推进器。",
+      "suggestion": "适合被赋予关键交付节点，尤其是在中后段把分散材料转成可提交成果时。",
+      "strengths": "能在团队松散或停摆时迅速拉回现实进度。",
+      "risks": "容易不自觉承担过多劳动，甚至默默消化本该被共享的问题。",
+      "pairing": "推荐与 G01 点子喷泉型 或 G07 气氛保温杯型 协作。"
+    },
+    {
+      "code": "G04",
+      "name": "群聊润滑剂型",
+      "color": "#b6978e",
+      "formula": "C*0.55 + X*0.20 + A*0.15 + S*0.10",
+      "weights": {
+        "C": 0.55,
+        "X": 0.2,
+        "A": 0.15,
+        "S": 0.1
+      },
+      "description": "你擅长让人和人之间重新接上线。你往往不是最响亮的角色，却能通过回应、转述、接球和缓冲，让团队协作变得可持续。",
+      "suggestion": "适合承担沟通、对齐与转场角色，特别是在多人合作与意见冲突时发挥价值。",
+      "strengths": "能降低误解与沉默成本，让团队氛围不至于变冷变硬。",
+      "risks": "如果总在照顾别人，自己的判断和负担可能被忽略。",
+      "pairing": "推荐与 G02 框架搭子型 或 G05 冷静泼水型 协作。"
+    },
+    {
+      "code": "G05",
+      "name": "冷静泼水型",
+      "color": "#8f8378",
+      "formula": "R*0.60 + S*0.25 - C*0.10 + X*0.05",
+      "weights": {
+        "R": 0.6,
+        "S": 0.25,
+        "C": -0.1,
+        "X": 0.05
+      },
+      "description": "你习惯在热情上升时补上一句“这真的做得完吗”。你擅长识别盲点、成本与逻辑漏洞，是团队中的现实检验装置。",
+      "suggestion": "适合参与选题、缩题、风险排查和展示前检查，但最好让反馈保持建设性而非过早终止讨论。",
+      "strengths": "能帮助团队少踩坑，减少临门一脚时的崩盘概率。",
+      "risks": "若表达时机或方式不当，可能被误读为扫兴、保守或不支持。",
+      "pairing": "推荐与 G01 点子喷泉型 或 G04 群聊润滑剂型 协作。"
+    },
+    {
+      "code": "G06",
+      "name": "隐形劳模型",
+      "color": "#8c9389",
+      "formula": "E*0.50 + A*0.25 - X*0.25",
+      "weights": {
+        "E": 0.5,
+        "A": 0.25,
+        "X": -0.25
+      },
+      "description": "你很可能在不太发声的情况下，把很多关键工作悄悄补齐。你对任务缺口敏感，常在别人没注意时完成兜底劳动。",
+      "suggestion": "适合承担整合、修补和最后成稿，但也需要为自己的劳动争取可见度与边界。",
+      "strengths": "稳定、可靠、抗压，在复杂协作中常是隐藏的完成度来源。",
+      "risks": "容易过劳，且团队可能把你的付出当成默认背景。",
+      "pairing": "推荐与 G04 群聊润滑剂型 或 G03 进度发动机型 协作。"
+    },
+    {
+      "code": "G07",
+      "name": "气氛保温杯型",
+      "color": "#a39d84",
+      "formula": "C*0.45 + A*0.30 - R*0.15 + X*0.10",
+      "weights": {
+        "C": 0.45,
+        "A": 0.3,
+        "R": -0.15,
+        "X": 0.1
+      },
+      "description": "你会优先维护一种“还能继续合作下去”的温度。你对情绪、节奏和尴尬感知很强，擅长让团队别在摩擦里散掉。",
+      "suggestion": "适合在长期协作、跨能力差异的团队里充当缓冲层，但也要留意不能只维持舒服而忽略问题本身。",
+      "strengths": "能让协作关系更柔软、更有韧性，避免小冲突滚成大问题。",
+      "risks": "为了维持氛围而绕开必要冲突，可能拖延关键决策。",
+      "pairing": "推荐与 G03 进度发动机型 或 G05 冷静泼水型 协作。"
+    },
+    {
+      "code": "G08",
+      "name": "DDL惊醒型",
+      "color": "#b08f6d",
+      "formula": "T*0.55 + E*0.25 + A*0.10 - S*0.10",
+      "weights": {
+        "T": 0.55,
+        "E": 0.25,
+        "A": 0.1,
+        "S": -0.1
+      },
+      "description": "你的能量和截止日期有明显耦合。平时未必持续在线，但一到关键节点，往往能迅速集中火力，进入高压冲刺模式。",
+      "suggestion": "适合承担明确、短周期、冲刺型任务，但团队需要提前设计提醒和缓冲，避免把全部风险压到最后时刻。",
+      "strengths": "关键时刻的爆发力强，能在时间逼近时快速拉升产出。",
+      "risks": "节奏波动大，若团队没有预案，容易把协作稳定性押注在临时状态上。",
+      "pairing": "推荐与 G02 框架搭子型 或 G04 群聊润滑剂型 协作。"
+    }
+  ],
+  "TYPE_PRIORITY_RULES": [
+    {
+      "id": "priority-g06-hidden-worker",
+      "target": "G06",
+      "priorityRank": 1,
+      "label": "隐形劳模优先判定",
+      "description": "如果执行力明显偏高，且表达显性度降到很低，优先判为 G06 隐形劳模型。",
+      "conditions": [
+        {
+          "dimension": "E",
+          "operator": ">=",
+          "value": 6
+        },
+        {
+          "dimension": "X",
+          "operator": "<=",
+          "value": -3
+        }
+      ]
+    },
+    {
+      "id": "priority-g08-ddl",
+      "target": "G08",
+      "priorityRank": 2,
+      "label": "DDL 惊醒优先判定",
+      "description": "如果时间启动模式很高、执行力不低、结构力不高，优先判为 G08 DDL惊醒型。",
+      "conditions": [
+        {
+          "dimension": "T",
+          "operator": ">=",
+          "value": 5
+        },
+        {
+          "dimension": "E",
+          "operator": ">=",
+          "value": 4
+        },
+        {
+          "dimension": "S",
+          "operator": "<=",
+          "value": 4
+        }
+      ]
+    },
+    {
+      "id": "priority-g07-thermos",
+      "target": "G07",
+      "priorityRank": 3,
+      "label": "气氛保温杯优先判定",
+      "description": "如果连接力高、适应力高、评估力明显低，优先判为 G07 气氛保温杯型。",
+      "conditions": [
+        {
+          "dimension": "C",
+          "operator": ">=",
+          "value": 6
+        },
+        {
+          "dimension": "A",
+          "operator": ">=",
+          "value": 5
+        },
+        {
+          "dimension": "R",
+          "operator": "<=",
+          "value": 2
+        }
+      ]
+    }
+  ]
+};
+
+</script>
+    <script>
+const {
+  DIMENSIONS,
+  INTRO_COPY,
+  QUESTIONS,
+  TYPE_DEFINITIONS,
+  TYPE_PRIORITY_RULES,
+} = window.__PREVIEW_DATA__
+
+const MAX_DIMENSION_SCORE = QUESTIONS.length * 3
+
+const state = {
+  stage: 'intro',
+  currentIndex: 0,
+  answers: Array(QUESTIONS.length).fill(null),
+}
+
+const app = document.getElementById('app')
+
+function clampScore(value) {
+  return Number.isFinite(value) ? Number(value.toFixed(2)) : 0
+}
+
+function compareByOperator(left, operator, right) {
+  switch (operator) {
+    case '>=':
+      return left >= right
+    case '<=':
+      return left <= right
+    case '>':
+      return left > right
+    case '<':
+      return left < right
+    case '===':
+      return left === right
+    default:
+      return false
+  }
+}
+
+function getDimensionScores(questions, answers) {
+  return questions.reduce((totals, question, index) => {
+    const answerKey = answers[index]
+    const option = question.options.find((item) => item.key === answerKey)
+
+    if (!option) {
+      return totals
+    }
+
+    Object.entries(option.scores).forEach(([dimension, score]) => {
+      totals[dimension] += score
+    })
+
+    return totals
+  }, Object.fromEntries(DIMENSIONS.map((item) => [item.key, 0])))
+}
+
+function getTypeScores(dimensionScores) {
+  return TYPE_DEFINITIONS.map((type) => ({
+    ...type,
+    score: clampScore(
+      Object.entries(type.weights).reduce((total, [dimension, weight]) => {
+        return total + dimensionScores[dimension] * weight
+      }, 0),
+    ),
+  })).sort((left, right) => right.score - left.score)
+}
+
+function getMatchedPriorityRules(dimensionScores) {
+  return TYPE_PRIORITY_RULES.filter((rule) =>
+    rule.conditions.every((condition) =>
+      compareByOperator(dimensionScores[condition.dimension], condition.operator, condition.value),
+    ),
+  ).sort((left, right) => left.priorityRank - right.priorityRank)
+}
+
+function getResultPayload(questions, answers) {
+  const dimensionScores = getDimensionScores(questions, answers)
+  const scoredTypes = getTypeScores(dimensionScores)
+  const matchedPriorityRules = getMatchedPriorityRules(dimensionScores)
+  const priorityOverride = matchedPriorityRules[0] ?? null
+  const rankedTypes = priorityOverride
+    ? [
+        scoredTypes.find((type) => type.code === priorityOverride.target),
+        ...scoredTypes.filter((type) => type.code !== priorityOverride.target),
+      ].filter(Boolean)
+    : scoredTypes
+
+  return {
+    dimensionScores,
+    matchedPriorityRules,
+    priorityOverride,
+    rankedTypes,
+    primaryType: rankedTypes[0],
+    secondaryType: rankedTypes[1],
+  }
+}
+
+function setStage(stage) {
+  state.stage = stage
+  render()
+}
+
+function setCurrentIndex(index) {
+  state.currentIndex = index
+  render()
+}
+
+function setAnswer(index, optionKey) {
+  state.answers[index] = optionKey
+}
+
+function resetState() {
+  state.stage = 'intro'
+  state.currentIndex = 0
+  state.answers = Array(QUESTIONS.length).fill(null)
+  render()
+}
+
+function answeredCount() {
+  return state.answers.filter(Boolean).length
+}
+
+function progressValue() {
+  return state.stage === 'result' ? 100 : ((state.currentIndex + 1) / QUESTIONS.length) * 100
+}
+
+function handleAnswer(optionKey) {
+  setAnswer(state.currentIndex, optionKey)
+  if (state.currentIndex === QUESTIONS.length - 1) {
+    setStage('result')
+    return
+  }
+  setCurrentIndex(state.currentIndex + 1)
+}
+
+function questionIndexGrid() {
+  return QUESTIONS.map((item, index) => {
+    const classes = ['index-cell']
+    if (state.answers[index]) classes.push('answered')
+    if (index === state.currentIndex) classes.push('active')
+    return `<div class="${classes.join(' ')}">${String(index + 1).padStart(2, '0')}</div>`
+  }).join('')
+}
+
+function introView() {
+  return `
+    <section class="layout">
+      <article class="panel">
+        <div class="inline-space">
+          <span class="pill">Manual 01</span>
+          <span class="pill">单页原型</span>
+        </div>
+        <p class="intro-copy">${INTRO_COPY.description}</p>
+        <div class="spec-grid">
+          <section class="spec-card">
+            <div class="eyebrow">题目数量</div>
+            <div class="value-xl">20 Scenes</div>
+            <p class="body">每次只显示一道场景题，点击选项自动推进。</p>
+          </section>
+          <section class="spec-card">
+            <div class="eyebrow">判读维度</div>
+            <div class="value-xl">8 Axes</div>
+            <p class="body">从发散、结构、执行到时间启动模式进行累计。</p>
+          </section>
+          <section class="spec-card">
+            <div class="eyebrow">输出结果</div>
+            <div class="value-xl">主 / 副类型</div>
+            <p class="body">系统将给出主类型、副类型与协作建议。</p>
+          </section>
+        </div>
+        <div class="action-row">
+          <button class="primary-button" id="start-test">开始测试</button>
+        </div>
+      </article>
+      <aside class="side-card">
+        <div class="eyebrow">Reading Notes</div>
+        <p class="body">这不是完整人格测试，而是一种对学生协作行为进行编码、标记和可视化的设计实验。</p>
+        <p class="body">系统会把你的选择转译为标签、风险和推荐搭配，用来呈现分类机制本身如何塑造自我理解。</p>
+        <div class="status-box">
+          <div class="eyebrow">Status</div>
+          <div class="inline-space" style="margin-top: 10px;">
+            <div class="value-xl" style="font-size: 2rem; margin-top: 0;">0%</div>
+            <div class="muted">待开始</div>
+          </div>
+          <div class="progress-track"><div class="progress-fill" style="width: 0%"></div></div>
+          <p class="body">已记录答案：${answeredCount()} / 20</p>
+        </div>
+      </aside>
+    </section>
+  `
+}
+
+function quizView() {
+  const question = QUESTIONS[state.currentIndex]
+  return `
+    <section class="question-layout">
+      <article class="question-card">
+        <div class="question-top">
+          <div>
+            <div class="eyebrow">Question ${String(state.currentIndex + 1).padStart(2, '0')} / ${QUESTIONS.length}</div>
+            <h2 class="question-title">${question.scene}</h2>
+          </div>
+          <div class="badge-box">
+            <div class="inline-space" style="justify-content: space-between;">
+              <span class="muted">当前进度</span>
+              <span class="muted">${Math.round(progressValue())}%</span>
+            </div>
+            <div class="progress-track"><div class="progress-fill" style="width: ${progressValue()}%"></div></div>
+          </div>
+        </div>
+        <p class="question-prompt">${question.prompt}</p>
+        <div class="option-list">
+          ${question.options
+            .map((option) => {
+              const selected = state.answers[state.currentIndex] === option.key ? ' selected' : ''
+              return `
+                <button class="option-button${selected}" data-option="${option.key}">
+                  <div class="option-row">
+                    <span class="option-key">${option.key}</span>
+                    <div>
+                      <div class="option-copy">${option.text}</div>
+                      <div class="eyebrow" style="margin-top: 10px; letter-spacing: 0.18em;">Click to record & continue</div>
+                    </div>
+                  </div>
+                </button>
+              `
+            })
+            .join('')}
+        </div>
+        <div class="question-footer">
+          <button class="secondary-button" id="prev-question" ${state.currentIndex === 0 ? 'disabled' : ''}>返回上一题</button>
+          <div class="eyebrow">当前答案 ${state.answers[state.currentIndex] ? `已选 ${state.answers[state.currentIndex]}` : '未记录'}</div>
+        </div>
+      </article>
+      <aside class="side-card">
+        <div class="eyebrow">Question Index</div>
+        <div class="index-grid">${questionIndexGrid()}</div>
+        <div class="status-box">
+          <div class="eyebrow">Reading Cue</div>
+          <p class="body">点击任意选项会立即进入下一题；若你想改答案，可以先返回上一题再重新选择。</p>
+        </div>
+      </aside>
+    </section>
+  `
+}
+
+function resultView() {
+  const result = getResultPayload(QUESTIONS, state.answers)
+  const { dimensionScores, primaryType, priorityOverride, rankedTypes, secondaryType } = result
+
+  return `
+    <section class="result-layout">
+      <article class="question-card">
+        <div class="result-top">
+          <div>
+            <div class="eyebrow">Assessment Report / Final</div>
+            <h2 class="question-title">《组员说明书》</h2>
+            <p class="body">${INTRO_COPY.notice}</p>
+          </div>
+          <div class="badge-box">
+            <div class="inline-space" style="justify-content: space-between;">
+              <span class="muted">完成进度</span>
+              <span class="muted">100%</span>
+            </div>
+            <div class="progress-track"><div class="progress-fill" style="width: 100%"></div></div>
+          </div>
+        </div>
+
+        <div class="type-grid">
+          ${typeCard('主类型', primaryType)}
+          ${typeCard('副类型', secondaryType)}
+        </div>
+
+        ${
+          priorityOverride
+            ? `
+          <section class="priority-box">
+            <div class="eyebrow">Priority Override</div>
+            <p class="body">本次结果触发了“${priorityOverride.label}”。${priorityOverride.description}</p>
+          </section>
+        `
+            : ''
+        }
+
+        <div class="metric-wrap">
+          <section class="metric-card">
+            <div class="eyebrow">维度参数</div>
+            ${DIMENSIONS.map((dimension) => metricRow(dimension, dimensionScores[dimension.key])).join('')}
+          </section>
+          <section class="metric-card">
+            <div class="eyebrow">类型得分排序</div>
+            ${rankedTypes
+              .map(
+                (type) => `
+                <div class="ranking-item">
+                  <div class="ranking-top">
+                    <div><span class="dot" style="background:${type.color}"></span>${type.code} ${type.name}</div>
+                    <div class="muted">${type.score}</div>
+                  </div>
+                  <div class="eyebrow" style="margin-top: 10px; letter-spacing: 0.16em;">${type.formula}</div>
+                </div>
+              `,
+              )
+              .join('')}
+          </section>
+        </div>
+
+        <div class="detail-grid">
+          ${detailCard('类型说明', primaryType.description)}
+          ${detailCard('小组使用建议', primaryType.suggestion)}
+          ${detailCard('协作优势', primaryType.strengths)}
+          ${detailCard('潜在风险', primaryType.risks, true)}
+          ${detailCard('推荐搭配', primaryType.pairing)}
+          ${detailCard('系统提示', INTRO_COPY.notice)}
+        </div>
+
+        <section class="review-card">
+          <div class="inline-space" style="justify-content: space-between;">
+            <div>
+              <div class="eyebrow">答案索引</div>
+              <p class="body">点击任意题号，可回到对应题目修改答案。</p>
+            </div>
+            <div class="eyebrow">Answer Review</div>
+          </div>
+          <div class="review-grid">
+            ${QUESTIONS.map(
+              (item, index) => `
+                <button class="review-item" data-review-index="${index}">
+                  <div class="eyebrow" style="letter-spacing: 0.16em;">${item.id} / ${state.answers[index] ?? '-'}</div>
+                  <div style="margin-top: 10px; line-height: 1.6;">${item.scene}</div>
+                </button>
+              `,
+            ).join('')}
+          </div>
+        </section>
+
+        <div class="action-row">
+          <button class="secondary-button" id="edit-answers">返回问卷修改答案</button>
+          <button class="primary-button" id="restart-test">重新测试</button>
+        </div>
+      </article>
+    </section>
+  `
+}
+
+function typeCard(label, type) {
+  return `
+    <section class="type-card" style="background:${type.color}22">
+      <div class="eyebrow">${label}</div>
+      <div class="inline-space" style="margin-top: 14px;">
+        <span class="pill">${type.code}</span>
+        <span class="muted">Type Score ${type.score}</span>
+      </div>
+      <h3 class="type-name">${type.name}</h3>
+      <p class="body">${type.description}</p>
+    </section>
+  `
+}
+
+function metricRow(dimension, value) {
+  const width = Math.max(6, (value / MAX_DIMENSION_SCORE) * 100)
+  return `
+    <div class="metric-row">
+      <div class="metric-head">
+        <div>
+          <div>${dimension.label}</div>
+          <div class="eyebrow" style="letter-spacing: 0.16em;">${dimension.key}</div>
+        </div>
+        <div>${value}</div>
+      </div>
+      <div class="metric-bar">
+        <div class="metric-fill" style="width:${width}%; background:${dimension.color}"></div>
+      </div>
+    </div>
+  `
+}
+
+function detailCard(title, body, warn = false) {
+  return `
+    <section class="detail-card${warn ? ' warn' : ''}">
+      <div class="eyebrow">${title}</div>
+      <p class="body">${body}</p>
+    </section>
+  `
+}
+
+function headerView() {
+  return `
+    <header class="header">
+      <div>
+        <div class="eyebrow">Collaborative Typing Report / Beta</div>
+        <h1>${INTRO_COPY.title}</h1>
+        <p class="subtitle">${INTRO_COPY.subtitle}</p>
+      </div>
+      <div class="badge-box">
+        <div class="eyebrow">System Focus</div>
+        <p class="body">学生课程小组作业中的协作倾向标签模拟</p>
+      </div>
+    </header>
+  `
+}
+
+function bindEvents() {
+  document.getElementById('start-test')?.addEventListener('click', () => {
+    setStage('quiz')
+  })
+
+  document.getElementById('prev-question')?.addEventListener('click', () => {
+    if (state.currentIndex > 0) {
+      setCurrentIndex(state.currentIndex - 1)
+    }
+  })
+
+  document.getElementById('edit-answers')?.addEventListener('click', () => {
+    setStage('quiz')
+    setCurrentIndex(0)
+  })
+
+  document.getElementById('restart-test')?.addEventListener('click', resetState)
+
+  document.querySelectorAll('[data-option]').forEach((element) => {
+    element.addEventListener('click', () => {
+      handleAnswer(element.dataset.option)
+    })
+  })
+
+  document.querySelectorAll('[data-review-index]').forEach((element) => {
+    element.addEventListener('click', () => {
+      setStage('quiz')
+      setCurrentIndex(Number(element.dataset.reviewIndex))
+    })
+  })
+}
+
+function render() {
+  const content =
+    state.stage === 'intro' ? introView() : state.stage === 'quiz' ? quizView() : resultView()
+
+  app.innerHTML = `
+    <main class="page">
+      ${headerView()}
+      ${content}
+    </main>
+  `
+  bindEvents()
+}
+
+render()
+
+</script>
+  </body>
+</html>
